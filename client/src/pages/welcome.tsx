@@ -3,7 +3,6 @@ import { useParams, useLocation } from "wouter";
 import { QrCode, Utensils, CheckCircle, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
-import { CartProvider } from "@/hooks/use-cart";
 
 export default function Welcome() {
   const params = useParams();
@@ -48,56 +47,54 @@ export default function Welcome() {
   }
 
   return (
-    <CartProvider>
-      <div className="min-h-screen bg-gradient-to-br from-brazilian-green to-green-600 text-white p-6 flex flex-col justify-center items-center">
-        <div className="text-center max-w-md">
-          <div className="mb-8">
-            <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg">
-              <div className="bg-brazilian-gold/20 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-                <QrCode className="h-12 w-12 text-brazilian-green" />
-              </div>
-              <p className="text-brazilian-green font-semibold text-center">QR Code Escaneado!</p>
+    <div className="min-h-screen bg-gradient-to-br from-brazilian-green to-green-600 text-white p-6 flex flex-col justify-center items-center">
+      <div className="text-center max-w-md">
+        <div className="mb-8">
+          <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg">
+            <div className="bg-brazilian-gold/20 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+              <QrCode className="h-12 w-12 text-brazilian-green" />
             </div>
-            <h1 className="text-3xl font-bold mb-2">Bem-vindo ao PediFácil!</h1>
-            <p className="text-lg opacity-90" data-testid="text-table-info">
-              Mesa #{tableNumber} - Show de Stand-Up Comedy
-            </p>
+            <p className="text-brazilian-green font-semibold text-center">QR Code Escaneado!</p>
           </div>
-          
-          <div className="bg-white/10 backdrop-blur rounded-2xl p-6 mb-8">
-            <h2 className="text-xl font-semibold mb-4">Como funciona:</h2>
-            <div className="space-y-3 text-left">
-              <div className="flex items-center space-x-3">
-                <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
-                  1
-                </span>
-                <span>Escolha seus pratos e bebidas</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
-                  2
-                </span>
-                <span>Confirme seu pedido</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
-                  3
-                </span>
-                <span>Relaxe! Entregamos na sua mesa</span>
-              </div>
-            </div>
-          </div>
-          
-          <Button 
-            onClick={handleStartOrder}
-            className="w-full bg-brazilian-gold text-brazilian-green hover:bg-yellow-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors"
-            size="lg"
-            data-testid="button-view-menu"
-          >
-            Ver Cardápio
-          </Button>
+          <h1 className="text-3xl font-bold mb-2">Bem-vindo ao PediFácil!</h1>
+          <p className="text-lg opacity-90" data-testid="text-table-info">
+            Mesa #{tableNumber} - Show de Stand-Up Comedy
+          </p>
         </div>
+        
+        <div className="bg-white/10 backdrop-blur rounded-2xl p-6 mb-8">
+          <h2 className="text-xl font-semibold mb-4">Como funciona:</h2>
+          <div className="space-y-3 text-left">
+            <div className="flex items-center space-x-3">
+              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+                1
+              </span>
+              <span>Escolha seus pratos e bebidas</span>
+            </div>
+            <div className="flex items-center space-x-3">
+              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+                2
+              </span>
+              <span>Confirme seu pedido</span>
+            </div>
+            <div className="flex items-center space-x-3">
+              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+                3
+              </span>
+              <span>Relaxe! Entregamos na sua mesa</span>
+            </div>
+          </div>
+        </div>
+        
+        <Button 
+          onClick={handleStartOrder}
+          className="w-full bg-brazilian-gold text-brazilian-green hover:bg-yellow-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors"
+          size="lg"
+          data-testid="button-view-menu"
+        >
+          Ver Cardápio
+        </Button>
       </div>
-    </CartProvider>
+    </div>
   );
 }

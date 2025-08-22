@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useCart, CartProvider } from "@/hooks/use-cart";
+import { useCart } from "@/hooks/use-cart";
 import { formatCurrency } from "@/lib/currency";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -239,9 +239,5 @@ function CheckoutContent() {
 }
 
 export default function Checkout() {
-  return (
-    <CartProvider>
-      <CheckoutContent />
-    </CartProvider>
-  );
+  return <CheckoutContent />;
 }

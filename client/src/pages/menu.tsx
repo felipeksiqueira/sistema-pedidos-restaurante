@@ -4,7 +4,7 @@ import { ArrowLeft, ShoppingCart, Plus, Utensils, Coffee, IceCream } from "lucid
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
-import { useCart, CartProvider } from "@/hooks/use-cart";
+import { useCart } from "@/hooks/use-cart";
 import { formatCurrency } from "@/lib/currency";
 import CartModal from "@/components/cart-modal";
 import MenuItem from "@/components/menu-item";
@@ -143,9 +143,5 @@ function MenuContent() {
 }
 
 export default function Menu() {
-  return (
-    <CartProvider>
-      <MenuContent />
-    </CartProvider>
-  );
+  return <MenuContent />;
 }
