@@ -98,8 +98,7 @@ export default function Welcome() {
         {/* Link para Staff - só para teste */}
         <Button 
           onClick={() => setLocation("/staff")}
-          variant="outline"
-          className="w-full border-2 border-white text-white hover:bg-white hover:text-red-700 font-semibold py-3 px-6 rounded-2xl transition-colors"
+          className="w-full bg-orange-300 text-red-700 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg"
           size="lg"
         >
           🍳 Painel da Cozinha (Staff)
