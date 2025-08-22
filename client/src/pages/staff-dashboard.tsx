@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Clock, CheckCircle, Truck, Package } from "lucide-react";
+import { Clock, CheckCircle, Truck, Package, Home, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency } from "@/lib/currency";
+import { useLocation } from "wouter";
 import type { OrderWithItems } from "@shared/schema";
 
 const statusOptions = [
@@ -18,6 +19,7 @@ const statusOptions = [
 export default function StaffDashboard() {
   const [filter, setFilter] = useState<string>("all");
   const queryClient = useQueryClient();
+  const [, setLocation] = useLocation();
 
   const { data: orders = [], isLoading } = useQuery<OrderWithItems[]>({
     queryKey: ['/api/orders'],
@@ -55,6 +57,15 @@ export default function StaffDashboard() {
     updateStatusMutation.mutate({ orderId, status });
   };
 
+  const handleFinishOrder = (orderId: string) => {
+    // Marca como entregue e adiciona à comanda da mesa
+    updateStatusMutation.mutate({ orderId, status: "entregue" });
+  };
+
+  const handleBackToStart = () => {
+    setLocation("/");
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -71,8 +82,21 @@ export default function StaffDashboard() {
       {/* Header */}
       <div className="bg-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-2xl font-bold text-gray-800">Painel da Cozinha</h1>
-          <p className="text-gray-600">Gerencie os pedidos em tempo real</p>
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">🍳 Painel da Cozinha/Caixa</h1>
+              <p className="text-gray-600">Gerencie os pedidos em tempo real</p>
+            </div>
+            <Button
+              onClick={handleBackToStart}
+              variant="outline"
+              className="flex items-center gap-2"
+              data-testid="button-back-home"
+            >
+              <Home className="h-4 w-4" />
+              Voltar ao Início
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -183,24 +207,40 @@ export default function StaffDashboard() {
                       </div>
                     )}
 
-                    {/* Action Button */}
-                    {nextStatusConfig && (
-                      <Button
-                        onClick={() => handleUpdateStatus(order.id, nextStatus!)}
-                        disabled={updateStatusMutation.isPending}
-                        className="w-full bg-brazilian-green hover:bg-green-700"
-                        data-testid={`button-update-${order.id}`}
-                      >
-                        {updateStatusMutation.isPending ? (
-                          "Atualizando..."
-                        ) : (
-                          <>
-                            Marcar como {nextStatusConfig.name}
-                            <nextStatusConfig.icon className="h-4 w-4 ml-2" />
-                          </>
-                        )}
-                      </Button>
-                    )}
+                    {/* Action Buttons */}
+                    <div className="flex gap-2">
+                      {nextStatusConfig && (
+                        <Button
+                          onClick={() => handleUpdateStatus(order.id, nextStatus!)}
+                          disabled={updateStatusMutation.isPending}
+                          className="flex-1 bg-brazilian-green hover:bg-green-700"
+                          data-testid={`button-update-${order.id}`}
+                        >
+                          {updateStatusMutation.isPending ? (
+                            "Atualizando..."
+                          ) : (
+                            <>
+                              Marcar como {nextStatusConfig.name}
+                              <nextStatusConfig.icon className="h-4 w-4 ml-2" />
+                            </>
+                          )}
+                        </Button>
+                      )}
+                      
+                      {/* Botão de Finalizar Pedido */}
+                      {order.status !== "entregue" && (
+                        <Button
+                          onClick={() => handleFinishOrder(order.id)}
+                          disabled={updateStatusMutation.isPending}
+                          variant="outline"
+                          className="flex-1 border-green-600 text-green-600 hover:bg-green-50"
+                          data-testid={`button-finish-${order.id}`}
+                        >
+                          <DollarSign className="h-4 w-4 mr-2" />
+                          Finalizar & Comanda
+                        </Button>
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               );

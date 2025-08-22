@@ -88,6 +88,16 @@ export default function Confirmation() {
             <p className="text-lg font-semibold">✅ Seu pedido chegou ao caixa!</p>
             <p className="text-sm opacity-90">A cozinha já está preparando</p>
           </div>
+          
+          {/* Alerta sobre cancelamento */}
+          <div className="bg-orange-500/20 rounded-xl p-4 mt-4 border border-orange-300/30">
+            <p className="text-sm font-semibold text-orange-100">⚠️ Importante sobre cancelamentos:</p>
+            <p className="text-xs opacity-90 mt-1">
+              {order.status === "recebido" 
+                ? "Você ainda pode cancelar este pedido. Procure um garçom se necessário."
+                : "Este pedido não pode mais ser cancelado pois já está sendo preparado."}
+            </p>
+          </div>
         </div>
         
         <div className="bg-white/10 backdrop-blur rounded-2xl p-6 mb-8">
