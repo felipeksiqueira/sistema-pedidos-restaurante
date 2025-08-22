@@ -90,11 +90,11 @@ export default function Confirmation() {
           </div>
           
           {/* Alerta sobre cancelamento */}
-          <div className="bg-orange-500/20 rounded-xl p-4 mt-4 border border-orange-300/30">
-            <p className="text-sm font-semibold text-orange-100">⚠️ Importante sobre cancelamentos:</p>
-            <p className="text-xs opacity-90 mt-1">
+          <div className="bg-red-600/80 rounded-xl p-6 mt-4 border-2 border-red-400">
+            <p className="text-lg font-bold text-white">⚠️ Importante sobre cancelamentos:</p>
+            <p className="text-base font-bold text-white mt-2">
               {order.status === "recebido" 
-                ? "Você ainda pode cancelar este pedido. Procure um garçom se necessário."
+                ? "Você ainda pode cancelar este pedido apenas enquanto não estiver em preparação."
                 : "Este pedido não pode mais ser cancelado pois já está sendo preparado."}
             </p>
           </div>
