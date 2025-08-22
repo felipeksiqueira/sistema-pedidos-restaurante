@@ -1,0 +1,5 @@
+com/restaurant/api/entity/MenuItem.class
+com/restaurant/api/entity/Table.class
+com/restaurant/api/RestaurantApiApplication.class
+com/restaurant/api/controller/RestaurantController.class
+com/restaurant/api/service/RestaurantService.class
