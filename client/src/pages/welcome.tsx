@@ -47,14 +47,14 @@ export default function Welcome() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brazilian-green to-green-600 text-white p-6 flex flex-col justify-center items-center">
+    <div className="min-h-screen bg-gradient-to-br from-red-500 to-red-700 text-white p-6 flex flex-col justify-center items-center">
       <div className="text-center max-w-md">
         <div className="mb-8">
           <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg">
-            <div className="bg-brazilian-gold/20 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-              <QrCode className="h-12 w-12 text-brazilian-green" />
+            <div className="bg-orange-200/30 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+              <QrCode className="h-12 w-12 text-red-600" />
             </div>
-            <p className="text-brazilian-green font-semibold text-center">QR Code Escaneado!</p>
+            <p className="text-red-600 font-semibold text-center">QR Code Escaneado!</p>
           </div>
           <h1 className="text-3xl font-bold mb-2">Bem-vindo ao PediFácil!</h1>
           <p className="text-lg opacity-90" data-testid="text-table-info">
@@ -66,19 +66,19 @@ export default function Welcome() {
           <h2 className="text-xl font-semibold mb-4">Como funciona:</h2>
           <div className="space-y-3 text-left">
             <div className="flex items-center space-x-3">
-              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+              <span className="bg-orange-300 text-red-700 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                 1
               </span>
               <span>Escolha seus pratos e bebidas</span>
             </div>
             <div className="flex items-center space-x-3">
-              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+              <span className="bg-orange-300 text-red-700 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                 2
               </span>
               <span>Confirme seu pedido</span>
             </div>
             <div className="flex items-center space-x-3">
-              <span className="bg-brazilian-gold text-brazilian-green w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+              <span className="bg-orange-300 text-red-700 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                 3
               </span>
               <span>Relaxe! Entregamos na sua mesa</span>
@@ -88,7 +88,7 @@ export default function Welcome() {
         
         <Button 
           onClick={handleStartOrder}
-          className="w-full bg-brazilian-gold text-brazilian-green hover:bg-yellow-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors"
+          className="w-full bg-orange-300 text-red-700 hover:bg-orange-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors"
           size="lg"
           data-testid="button-view-menu"
         >
