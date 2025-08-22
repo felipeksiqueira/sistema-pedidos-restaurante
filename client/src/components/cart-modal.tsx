@@ -113,7 +113,7 @@ export default function CartModal({ isOpen, onClose, onCheckout }: CartModalProp
               size="lg"
               data-testid="button-checkout"
             >
-              Finalizar Pedido
+              Ir para Pagamento
             </Button>
           </div>
         )}

@@ -226,8 +226,13 @@ function CheckoutContent() {
           size="lg"
           data-testid="button-confirm-order"
         >
-          {createOrderMutation.isPending ? "Confirmando..." : "Confirmar Pedido"}
+          {createOrderMutation.isPending ? "Enviando pedido ao caixa..." : "Enviar Pedido ao Caixa"}
         </Button>
+        
+        <div className="text-center text-sm text-gray-600 mb-6">
+          <p>✅ Após confirmar, você verá o status do seu pedido</p>
+          <p>📱 O pedido será enviado diretamente para a cozinha</p>
+        </div>
       </div>
     </div>
   );

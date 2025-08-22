@@ -80,10 +80,14 @@ export default function Confirmation() {
           <div className="bg-white/20 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
             <CheckCircle className="h-12 w-12 text-brazilian-gold" />
           </div>
-          <h1 className="text-3xl font-bold mb-2">Pedido Confirmado!</h1>
+          <h1 className="text-3xl font-bold mb-2">🎉 Pedido Confirmado!</h1>
           <p className="text-lg opacity-90" data-testid="text-order-info">
             Pedido #{orderNumber} - Mesa #{order.table.number}
           </p>
+          <div className="bg-green-500/20 rounded-xl p-4 mt-4">
+            <p className="text-lg font-semibold">✅ Seu pedido chegou ao caixa!</p>
+            <p className="text-sm opacity-90">A cozinha já está preparando</p>
+          </div>
         </div>
         
         <div className="bg-white/10 backdrop-blur rounded-2xl p-6 mb-8">

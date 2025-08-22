@@ -52,8 +52,11 @@ export default function Welcome() {
       <div className="min-h-screen bg-gradient-to-br from-brazilian-green to-green-600 text-white p-6 flex flex-col justify-center items-center">
         <div className="text-center max-w-md">
           <div className="mb-8">
-            <div className="bg-brazilian-gold/20 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-              <QrCode className="h-10 w-10 text-brazilian-gold" />
+            <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg">
+              <div className="bg-brazilian-gold/20 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                <QrCode className="h-12 w-12 text-brazilian-green" />
+              </div>
+              <p className="text-brazilian-green font-semibold text-center">QR Code Escaneado!</p>
             </div>
             <h1 className="text-3xl font-bold mb-2">Bem-vindo ao PediFácil!</h1>
             <p className="text-lg opacity-90" data-testid="text-table-info">
