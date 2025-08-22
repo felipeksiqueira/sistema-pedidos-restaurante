@@ -25,7 +25,7 @@ function MenuContent() {
 
   const tableNumber = params.tableNumber || "12";
 
-  const { data: menuItems = [], isLoading } = useQuery({
+  const { data: menuItems = [], isLoading } = useQuery<MenuItemType[]>({
     queryKey: ['/api/menu'],
   });
 

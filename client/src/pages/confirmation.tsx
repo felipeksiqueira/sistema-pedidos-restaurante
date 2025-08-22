@@ -30,7 +30,7 @@ export default function Confirmation() {
   const [, setLocation] = useLocation();
   const orderNumber = params.orderNumber || "1247";
 
-  const { data: orders = [] } = useQuery({
+  const { data: orders = [] } = useQuery<any[]>({
     queryKey: ['/api/orders'],
   });
 

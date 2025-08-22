@@ -51,7 +51,7 @@ function CheckoutContent() {
 
   const tableNumber = params.tableNumber || "12";
 
-  const { data: table } = useQuery({
+  const { data: table } = useQuery<any>({
     queryKey: ['/api/tables/number', tableNumber],
   });
 

@@ -19,7 +19,7 @@ export default function StaffDashboard() {
   const [filter, setFilter] = useState<string>("all");
   const queryClient = useQueryClient();
 
-  const { data: orders = [], isLoading } = useQuery({
+  const { data: orders = [], isLoading } = useQuery<OrderWithItems[]>({
     queryKey: ['/api/orders'],
     refetchInterval: 5000, // Refresh every 5 seconds
   });

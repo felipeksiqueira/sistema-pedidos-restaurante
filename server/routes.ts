@@ -82,6 +82,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           menuItemId: item.menuItemId,
           quantity: item.quantity,
           unitPrice: menuItem.price,
+          orderId: "", // Will be set by storage
         });
       }
 

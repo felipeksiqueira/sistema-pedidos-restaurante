@@ -100,7 +100,11 @@ export class MemStorage implements IStorage {
 
   async createTable(insertTable: InsertTable): Promise<Table> {
     const id = randomUUID();
-    const table: Table = { ...insertTable, id };
+    const table: Table = { 
+      ...insertTable, 
+      id,
+      isActive: insertTable.isActive ?? true
+    };
     this.tables.set(id, table);
     return table;
   }
@@ -121,7 +125,12 @@ export class MemStorage implements IStorage {
 
   async createMenuItem(insertMenuItem: InsertMenuItem): Promise<MenuItem> {
     const id = randomUUID();
-    const menuItem: MenuItem = { ...insertMenuItem, id };
+    const menuItem: MenuItem = { 
+      ...insertMenuItem, 
+      id,
+      imageUrl: insertMenuItem.imageUrl ?? null,
+      isAvailable: insertMenuItem.isAvailable ?? true
+    };
     this.menuItems.set(id, menuItem);
     return menuItem;
   }
@@ -151,6 +160,9 @@ export class MemStorage implements IStorage {
       id: orderId,
       orderNumber,
       createdAt: new Date(),
+      status: insertOrder.status ?? "recebido",
+      paymentStatus: insertOrder.paymentStatus ?? "pendente",
+      observations: insertOrder.observations ?? null,
     };
     
     this.orders.set(orderId, order);
