@@ -88,11 +88,21 @@ export default function Welcome() {
         
         <Button 
           onClick={handleStartOrder}
-          className="w-full bg-orange-300 text-red-700 hover:bg-orange-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors"
+          className="w-full bg-orange-300 text-red-700 hover:bg-orange-400 font-bold py-4 px-8 rounded-2xl text-lg shadow-lg transition-colors mb-4"
           size="lg"
           data-testid="button-view-menu"
         >
           Ver Cardápio
+        </Button>
+        
+        {/* Link para Staff - só para teste */}
+        <Button 
+          onClick={() => setLocation("/staff")}
+          variant="outline"
+          className="w-full border-2 border-white text-white hover:bg-white hover:text-red-700 font-semibold py-3 px-6 rounded-2xl transition-colors"
+          size="lg"
+        >
+          🍳 Painel da Cozinha (Staff)
         </Button>
       </div>
     </div>
